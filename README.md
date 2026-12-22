@@ -1,4 +1,4 @@
-# Lockdown Pulse
+# Covid-N-Unemployment
 
 [Explore the notebook](analysis.ipynb) · [Browse the data](Datasets/) · [Rebuild the chart](chart.py)
 
@@ -24,8 +24,8 @@ Each state or territory carries equal weight in the summary chart above. It desc
 Generate the summary table and rebuild `monthly.svg` with zero third-party dependencies:
 
 ```sh
-git clone https://github.com/asvcodes/lockdown-pulse.git
-cd lockdown-pulse
+git clone https://github.com/asvcodes/Covid-N-Unemployment.git
+cd Covid-N-Unemployment
 python chart.py
 ```
 

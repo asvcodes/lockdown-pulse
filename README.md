@@ -1,48 +1,46 @@
-# Unemployment in India during COVID-19
+# Lockdown Pulse
 
-[Explore the notebook](UnempEDA.ipynb) · [Browse the data](Datasets/) · [Rebuild the chart](chart.py)
+[Explore the notebook](analysis.ipynb) · [Browse the data](Datasets/) · [Rebuild the chart](chart.py)
 
-How sharply did unemployment rise in early 2020, and how quickly did it fall? Across 25 states and union territories with observations in every month from January through October, the mean rate rose from **10.1% in March to 23.0% in April**. It stayed high in May (23.4%) and returned to 10.9% in June.
+Exploratory analysis of India's 2019–2020 unemployment shock during COVID-19 using CMIE monthly estimates. Across the 25 states and union territories with complete January–October 2020 coverage, the equal-weighted mean unemployment rate jumped from **10.1% in March to 23.0% in April**, peaked at **23.4% in May**, and returned to **10.9% in June**.
 
-![Monthly unemployment rates for the same 25 states and territories, peaking in May 2020 and falling to 8.0% by October](monthly.svg)
+![Monthly unemployment rates for 25 Indian states and territories in 2020, peaking in May at 23.4% and falling to 8.0% by October](monthly.svg)
 
-Each state or territory counts equally. This summary uses the original 2020 series directly. It describes the sample and does not estimate a population-weighted national rate or isolate the effect of lockdown.
+Each state or territory carries equal weight in the summary chart above. It describes the unmerged 2020 series directly and does not compute a population-weighted national rate.
 
 ## Inside the notebook
 
-| Stage | What to look for |
+| Stage | What it covers |
 | --- | --- |
-| Clean | Strip whitespace from column names, remove incomplete records and parse dates. |
-| Join | Match rural and urban records to the state series by state and month. Inspect missing values and duplicate rows. |
-| Explore | Compare monthly trends, map patterns in a heatmap and examine employment and labour participation alongside unemployment. |
-| Compare | Review the breakdowns by state, geographic region and rural or urban area. |
+| Clean | Normalize column names, parse dates across platforms, and drop incomplete rows. |
+| Merge | Join rural/urban observations with 2020 state estimates and reconcile overlapping metrics. |
+| Explore | Track monthly trends, inspect correlations, and compare employment and labour participation. |
+| Compare | Break down lockdown impact by state, geographic region, and rural vs. urban area. |
 
-**Reading the results.** The notebook averages area and state estimates when both exist. That changes the meaning of the area figures, so they can differ from the chart above. The April–June comparison also has no April 2019 observations. For a like-for-like comparison, restrict both years to May and June and match the reporting areas.
+**Data note.** The 2019 rural/urban series begins in May 2019, so April 2019 has no observations. For a strict year-over-year comparison, restrict both years to May and June.
 
-## Reproduce the analysis
+## Reproduce
 
-With Python installed and access to this repository, run the following from a terminal.
+Generate the summary table and rebuild `monthly.svg` with zero third-party dependencies:
 
-~~~sh
-git clone https://github.com/asvcodes/CovidUA.git
-cd CovidUA
+```sh
+git clone https://github.com/asvcodes/lockdown-pulse.git
+cd lockdown-pulse
 python chart.py
-~~~
+```
 
-The chart uses only the Python standard library. To explore the full notebook, create and activate a virtual environment, then run the following from the repository root.
+Run the full exploratory notebook:
 
-~~~sh
-python -m pip install -r requirements.txt "pandas<3" jupyterlab
-python -m jupyter lab UnempEDA.ipynb
-~~~
-
-Run the cells in order. The original notebook uses Windows paths. On macOS or Linux, replace the backslashes in both CSV paths with forward slashes. The pandas version constraint keeps the older fillna syntax available.
+```sh
+python -m pip install -r requirements.txt
+python -m jupyter lab analysis.ipynb
+```
 
 ## Data and credits
 
-CMIE unemployment estimates, shared by [Gokul Raj Kuppan on Kaggle](https://www.kaggle.com/datasets/gokulrajkmv/unemployment-in-india).
+CMIE unemployment estimates shared by [Gokul Raj Kuppan on Kaggle](https://www.kaggle.com/datasets/gokulrajkmv/unemployment-in-india):
 
-- [Rural and urban observations](Datasets/Unemployment%20in%20India.csv) cover May 2019 through June 2020.
-- [State and territory estimates](Datasets/Unemployment_Rate_upto_11_2020.csv) cover January through October 2020.
+- [Rural and urban observations](Datasets/Unemployment%20in%20India.csv) — May 2019 to June 2020
+- [State and territory estimates](Datasets/Unemployment_Rate_upto_11_2020.csv) — January to October 2020
 
-[MIT license](LICENSE)
+[MIT License](LICENSE)

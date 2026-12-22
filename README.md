@@ -1,71 +1,48 @@
+# Unemployment in India during COVID-19
 
-# COVID-19 Unemployment Analysis in India
+[Explore the notebook](UnempEDA.ipynb) · [Browse the data](Datasets/) · [Rebuild the chart](chart.py)
 
-## Overview
+How sharply did unemployment rise in early 2020, and how quickly did it fall? Across 25 states and union territories with observations in every month from January through October, the mean rate rose from **10.1% in March to 23.0% in April**. It stayed high in May (23.4%) and returned to 10.9% in June.
 
-This repository contains the code and data for analyzing unemployment patterns in India before and after the outbreak of the COVID-19 pandemic. The goal of this project is to identify trends, patterns, and underlying factors contributing to changes in unemployment rates over time.
+![Monthly unemployment rates for the same 25 states and territories, peaking in May 2020 and falling to 8.0% by October](monthly.svg)
 
-## Dataset
+Each state or territory counts equally. This summary uses the original 2020 series directly. It describes the sample and does not estimate a population-weighted national rate or isolate the effect of lockdown.
 
-The primary dataset used in this analysis is sourced from kaggle. Further info id provided in the notebook, kindly refer to it.
+## Inside the notebook
 
-## Project Structure
+| Stage | What to look for |
+| --- | --- |
+| Clean | Strip whitespace from column names, remove incomplete records and parse dates. |
+| Join | Match rural and urban records to the state series by state and month. Inspect missing values and duplicate rows. |
+| Explore | Compare monthly trends, map patterns in a heatmap and examine employment and labour participation alongside unemployment. |
+| Compare | Review the breakdowns by state, geographic region and rural or urban area. |
 
-- `Datasets/`: Contains raw datasets used in the analysis.
-- `UnempEDA.ipynb`: Jupyter notebook containing data extraction, wrangling, and exploratory data analysis.
-- `README.md`: Overview of the project and instructions for usage.
-- `LICENSE`: The MIT License file.
-- `requirements.txt`: File listing necessary dependencies.
+**Reading the results.** The notebook averages area and state estimates when both exist. That changes the meaning of the area figures, so they can differ from the chart above. The April–June comparison also has no April 2019 observations. For a like-for-like comparison, restrict both years to May and June and match the reporting areas.
 
-## Setup Instructions
+## Reproduce the analysis
 
-To set up and run this project locally, follow these steps:
+With Python installed and access to this repository, run the following from a terminal.
 
-1. Clone the repository:
+~~~sh
+git clone https://github.com/asvcodes/CovidUA.git
+cd CovidUA
+python chart.py
+~~~
 
-```bash
-git clone https://github.com/asvcodes/Covid19-Unemp-Analysis.git
-```
+The chart uses only the Python standard library. To explore the full notebook, create and activate a virtual environment, then run the following from the repository root.
 
-2. Navigate to the project directory:
+~~~sh
+python -m pip install -r requirements.txt "pandas<3" jupyterlab
+python -m jupyter lab UnempEDA.ipynb
+~~~
 
-```bash
-cd Covid19-Unemp-Analysis
-```
+Run the cells in order. The original notebook uses Windows paths. On macOS or Linux, replace the backslashes in both CSV paths with forward slashes. The pandas version constraint keeps the older fillna syntax available.
 
-3. Install the necessary dependencies:
+## Data and credits
 
-```bash
-pip install -r requirements.txt
-```
+CMIE unemployment estimates, shared by [Gokul Raj Kuppan on Kaggle](https://www.kaggle.com/datasets/gokulrajkmv/unemployment-in-india).
 
-## Data Extraction
+- [Rural and urban observations](Datasets/Unemployment%20in%20India.csv) cover May 2019 through June 2020.
+- [State and territory estimates](Datasets/Unemployment_Rate_upto_11_2020.csv) cover January through October 2020.
 
-The data extraction process involves collecting relevant datasets related to unemployment in India. Detailed documentation and scripts for retrieving data from various sources are provided in the `data_extraction/` directory.
-
-## Data Wrangling
-
-In the data wrangling phase, the raw data is cleaned, preprocessed, and transformed into a suitable format for analysis. The `data_wrangling/` directory contains scripts and notebooks demonstrating these data preparation steps.
-
-## Exploratory Data Analysis (EDA)
-
-Exploratory Data Analysis involves visually exploring the dataset, identifying patterns, correlations, and trends. Jupyter notebooks and visualizations showcasing the EDA process are available in the `exploratory_data_analysis/` directory.
-
-## Results and Insights
-
-The analysis results, insights, and key findings are summarized in the  Jupyter notebook. Additionally, visualizations and statistical analysis outputs provide a comprehensive understanding of unemployment trends in India before and after the COVID-19 pandemic.
-
-## Contributing
-
-Contributions to this project are welcome. If you have suggestions for improvements or new features, please open an issue or submit a pull request.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Gokul Raj Kuppan for providing valuable insights and support. [LinkedIn Profile](https://www.linkedin.com/in/gokul-raj-kuppan/)
-- CMIE for providing the data on Unemployment.
-
----
+[MIT license](LICENSE)

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Arial,sans-serif" fill="#183451">
+<rect width="900" height="340" fill="#f3f7fc" rx="16"/>
+<text x="32" y="40" font-size="23" font-weight="bold">Mean unemployment rate (%)    /    India, 2020</text>
+<text x="32" y="68" font-size="16">Equal weight for each of 25 states and territories with data in every month</text>
+<rect x="46" y="223.95" width="52" height="61.05" rx="4" fill="#116c79"/>
+<text x="72" y="213.95" text-anchor="middle" font-size="18">8.7</text>
+<text x="72" y="312" text-anchor="middle" font-size="17">Jan</text>
+<rect x="130" y="223.36" width="52" height="61.64" rx="4" fill="#116c79"/>
+<text x="156" y="213.36" text-anchor="middle" font-size="18">8.8</text>
+<text x="156" y="312" text-anchor="middle" font-size="17">Feb</text>
+<rect x="214" y="214.42" width="52" height="70.58" rx="4" fill="#116c79"/>
+<text x="240" y="204.42" text-anchor="middle" font-size="18">10.1</text>
+<text x="240" y="312" text-anchor="middle" font-size="17">Mar</text>
+<rect x="298" y="123.76" width="52" height="161.24" rx="4" fill="#b74928"/>
+<text x="324" y="113.76" text-anchor="middle" font-size="18">23.0</text>
+<text x="324" y="312" text-anchor="middle" font-size="17">Apr</text>
+<rect x="382" y="121.38" width="52" height="163.62" rx="4" fill="#b74928"/>
+<text x="408" y="111.38" text-anchor="middle" font-size="18">23.4</text>
+<text x="408" y="312" text-anchor="middle" font-size="17">May</text>
+<rect x="466" y="208.78" width="52" height="76.22" rx="4" fill="#116c79"/>
+<text x="492" y="198.78" text-anchor="middle" font-size="18">10.9</text>
+<text x="492" y="312" text-anchor="middle" font-size="17">Jun</text>
+<rect x="550" y="214.94" width="52" height="70.06" rx="4" fill="#116c79"/>
+<text x="576" y="204.94" text-anchor="middle" font-size="18">10.0</text>
+<text x="576" y="312" text-anchor="middle" font-size="17">Jul</text>
+<rect x="634" y="213.63" width="52" height="71.37" rx="4" fill="#116c79"/>
+<text x="660" y="203.63" text-anchor="middle" font-size="18">10.2</text>
+<text x="660" y="312" text-anchor="middle" font-size="17">Aug</text>
+<rect x="718" y="225.31" width="52" height="59.69" rx="4" fill="#116c79"/>
+<text x="744" y="215.31" text-anchor="middle" font-size="18">8.5</text>
+<text x="744" y="312" text-anchor="middle" font-size="17">Sep</text>
+<rect x="802" y="229.09" width="52" height="55.91" rx="4" fill="#116c79"/>
+<text x="828" y="219.09" text-anchor="middle" font-size="18">8.0</text>
+<text x="828" y="312" text-anchor="middle" font-size="17">Oct</text>
+</svg>
